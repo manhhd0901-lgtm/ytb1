@@ -1,0 +1,64 @@
+1
+00:00:00,100 --> 00:00:02,020
+Người lái xe hít một hơi.
+
+2
+00:00:01,970 --> 00:00:05,330
+Mỗi lần hít vào, khoảng nửa lít không khí đi vào cơ thể.
+
+3
+00:00:05,330 --> 00:00:08,540
+Một ngày, con số đó cộng lại vào khoảng hơn mười nghìn lít.
+
+4
+00:00:08,540 --> 00:00:11,460
+Ở cửa mũi, cơ thể đã chuẩn bị sẵn hàng rào.
+
+5
+00:00:11,460 --> 00:00:14,660
+Lông mũi và các hốc mũi quanh co giữ lại những hạt bụi to.
+
+6
+00:00:14,660 --> 00:00:16,930
+Nhưng hạt bụi của chúng ta quá nhỏ.
+
+7
+00:00:16,930 --> 00:00:21,010
+Nó đi theo luồng khí, lướt qua mọi chướng ngại, và rơi xuống cổ họng.
+
+8
+00:00:21,010 --> 00:00:22,890
+Kích thước quyết định tất cả.
+
+9
+00:00:22,890 --> 00:00:25,930
+Hạt bụi cỡ mười micromet thường mắc lại ở mũi và họng.
+
+10
+00:00:25,930 --> 00:00:30,490
+Hạt cỡ một, hai micromet như hạt bụi của chúng ta thì đủ nhẹ để đi sâu hơn rất nhiều.
+
+11
+00:00:30,490 --> 00:00:32,660
+Khí quản có lớp phòng thủ thứ hai.
+
+12
+00:00:32,660 --> 00:00:37,080
+Thành của nó phủ một lớp chất nhầy dính, bên dưới là vô số sợi lông mao nhỏ đập liên tục.
+
+13
+00:00:37,080 --> 00:00:41,890
+Chúng hoạt động như một chiếc thang cuốn, đưa chất nhầy cùng bụi bẩn ngược lên cổ họng để ta ho hoặc nuốt đi.
+
+14
+00:00:41,890 --> 00:00:44,540
+Với những hạt bụi lớn, đây là điểm dừng.
+
+15
+00:00:44,540 --> 00:00:48,620
+Nhưng hạt bụi mịn đủ nhẹ để trôi theo luồng khí, đi qua nhánh này đến nhánh khác.
+
+16
+00:00:48,620 --> 00:00:53,800
+Cây phế quản chia nhánh hơn hai mươi lần, nhỏ dần, nhỏ dần, cho đến khi chạm tới tận cùng.
+
