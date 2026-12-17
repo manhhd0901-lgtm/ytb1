@@ -1,0 +1,60 @@
+1
+00:00:00,100 --> 00:00:01,840
+Còn bụi từ đâu ra?
+
+2
+00:00:01,790 --> 00:00:03,610
+Không chỉ từ xe cộ.
+
+3
+00:00:03,610 --> 00:00:09,510
+Các nghiên cứu gần đây ước tính giao thông chiếm khoảng một phần tư lượng bụi mịn ở Hà Nội, và xe máy chiếm gần một nửa trong phần đó.
+
+4
+00:00:09,510 --> 00:00:14,230
+Riêng trong Vành đai một đã có hơn bốn trăm năm mươi nghìn xe máy, gần như tất cả đều chạy xăng.
+
+5
+00:00:14,230 --> 00:00:21,020
+Nhưng phần lớn bụi lại bay tới từ bên ngoài: theo Ngân hàng Thế giới, khoảng hai phần ba bụi mịn ở Hà Nội đến từ các tỉnh lân cận và xa hơn nữa.
+
+6
+00:00:21,020 --> 00:00:26,070
+Đó là khói đốt rơm rạ sau mùa gặt, khói than từ các nhà máy nhiệt điện và làng nghề quanh đồng bằng sông Hồng.
+
+7
+00:00:26,070 --> 00:00:29,100
+Cộng thêm bụi công trường và khói đốt rác ngay trong thành phố.
+
+8
+00:00:29,100 --> 00:00:32,750
+Nói cách khác, bầu trời Hà Nội là chiếc bát hứng khói của cả một vùng.
+
+9
+00:00:32,750 --> 00:00:34,480
+Vậy bạn có thể làm gì?
+
+10
+00:00:34,480 --> 00:00:36,650
+Thứ nhất, chọn đúng khẩu trang.
+
+11
+00:00:36,650 --> 00:00:40,210
+Khẩu trang vải và khẩu trang y tế mỏng gần như không chặn được bụi mịn.
+
+12
+00:00:40,210 --> 00:00:48,090
+Hãy dùng khẩu trang đạt chuẩn N95, KN95 hoặc KF94, loại được thiết kế để lọc ít nhất chín mươi tư đến chín mươi lăm phần trăm hạt rất nhỏ.
+
+13
+00:00:48,090 --> 00:00:52,350
+Quan trọng là phải ôm kín mặt: kẹp chặt sống mũi, không để hở hai bên má.
+
+14
+00:00:52,350 --> 00:00:57,010
+Thứ hai, xem chỉ số AQI mỗi sáng trên các ứng dụng đo chất lượng không khí trước khi ra đường.
+
+15
+00:00:57,010 --> 00:01:03,040
+Thứ ba, nếu có điều kiện, dùng máy lọc không khí có màng lọc HEPA trong phòng ngủ, chọn công suất phù hợp với diện tích phòng.
+

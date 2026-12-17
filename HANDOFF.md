@@ -11,24 +11,25 @@ Tài liệu bàn giao cho phiên làm việc tiếp theo. Đọc hết trước 
 ## 2. Yêu cầu riêng của người dùng (bắt buộc giữ)
 
 1. **Trả lời NGẮN GỌN bằng tiếng Việt** khi báo xong việc. Người dùng không đọc báo cáo dài.
-2. **Phong cách hình:**
+2. **Ngữ pháp và lời đọc tiếng Việt phải tự nhiên.** Người dùng đã bắt lỗi "theo Ngân hàng Thế giới". Đọc kỹ từng câu trước khi tạo giọng.
+3. **Phong cách hình:**
    - Flat vector kiểu Kurzgesagt, **không nét viền** (no outlines, borderless).
    - Hình khối hình học bo tròn, tối giản; màu rực, tương phản cao.
    - Gradient mềm, phát sáng nhẹ (subtle glow), có rim light.
    - Nền navy kết hợp màu neon.
    - Video mẫu: Kurzgesagt "Milk. White Poison or Healthy Drink?", `https://youtu.be/oakWgLqCwUc`.
-3. **Nhân vật:**
+4. **Nhân vật:**
    - Theo kiểu video mẫu: đầu tròn, **mắt chấm**, thân dạng viên thuốc, tay là ống tròn.
    - **Biểu cảm phải đa dạng**, mắt không được bị che (mũ, khẩu trang, ngón tay…).
    - Mỗi người diễn khác nhau: nghiêng đầu, mắt nhìn theo.
-4. **Hạt bụi PM2.5 KHÔNG có mặt.** Đại thực bào, chuột, thai nhi thì có mặt.
-5. **Nền phải chuyển động** (parallax, drift). Không được có đoạn đứng hình. Mọi xe và nhân vật phải zoom cùng máy quay.
-6. **Chuyển cảnh phải được thiết kế:** zoom xuyên, mở tròn (iris), lia nhanh (whip), sọc màu quét. Không cắt cảnh thẳng.
-7. **Vẽ bằng code**, không dùng ảnh AI. Người dùng đã chọn như vậy.
-8. **Nhạc soạn bằng code**, KHÔNG dùng ElevenLabs. Người dùng đã từ chối vì tốn credit. Nhạc phải "vui tai, hay và hợp", bám theo lời dẫn từng đoạn.
-9. **Số liệu phải đối chiếu nguồn chính xác nhất** (xem mục 7).
-10. Kịch bản đọc ở tốc độ **1,25x** (Edge, +25%).
-11. Đạo cụ mở đầu (khẩu trang vải treo trên xe máy ở cảnh 1) quay lại ở cảnh kết: người lái thứ 2 đeo N95.
+5. **Hạt bụi PM2.5 KHÔNG có mặt.** Đại thực bào, chuột, thai nhi thì có mặt.
+6. **Nền phải chuyển động** (parallax, drift). Không được có đoạn đứng hình. Mọi xe và nhân vật phải zoom cùng máy quay.
+7. **Chuyển cảnh phải được thiết kế:** zoom xuyên, mở tròn (iris), lia nhanh (whip), sọc màu quét. Không cắt cảnh thẳng.
+8. **Vẽ bằng code**, không dùng ảnh AI. Người dùng đã chọn như vậy.
+9. **Nhạc soạn bằng code**, KHÔNG dùng ElevenLabs. Người dùng đã từ chối vì tốn credit. Nhạc phải "vui tai, hay và hợp", bám theo lời dẫn từng đoạn.
+10. **Số liệu phải đối chiếu nguồn chính xác nhất** (xem mục 7).
+11. Kịch bản đọc ở tốc độ **1,25x** (Edge, +25%).
+12. Đạo cụ mở đầu (khẩu trang vải treo trên xe máy ở cảnh 1) quay lại ở cảnh kết: người lái thứ 2 đeo N95.
 
 ## 3. Thông số chính xác
 
@@ -39,7 +40,7 @@ Tài liệu bàn giao cho phiên làm việc tiếp theo. Đọc hết trước 
 | Font | `Inter` (hằng `VN` trong `parts/lib/style.js`), đậm 800–900 |
 | Âm lượng | mix.cjs tự cân, bản phần 1 đo được −14,7 LUFS |
 | Nhạc | Python/numpy, `parts/lib/musiclib.py` (marimba, glock, pizz, pad, bass, trống, riser, impact…), có reverb khi `finish()` |
-| Video gộp | `pm25-bui-min.mp4` (2-pass, 1450 kbps, AAC 160k, ~94 MB, 463,8 s). Bản chất lượng cao 115 MB không đưa lên được vì GitHub giới hạn 100 MB/file. |
+| Video gộp | `pm25-bui-min.mp4` (2-pass, 1400 kbps, AAC 160k, ~92 MB, 465,3 s). Bản chất lượng cao 115 MB không đưa lên được vì GitHub giới hạn 100 MB/file. |
 
 **Bảng màu** (`K` trong `parts/lib/style.js`):
 
@@ -96,7 +97,7 @@ Nội dung các phần (mốc cảnh xem `shots` trong từng scenes.js):
 |---|---|---|
 | 1 | 59 s | Ngã tư Hà Nội, sương bụi, ống xả, PM2.5, lông mũi, cuối năm, AQI 269, gấp 12 lần |
 | 2 | 46 s | AQI 349 (12/12/2025), Chỉ thị 19/CT-UBND, nghịch nhiệt "nắp vung" |
-| 3 | 64,5 s | Nguồn bụi (giao thông ≈¼, xe máy, ≈⅔ từ ngoài vào), khẩu trang, app AQI, HEPA |
+| 3 | 66 s | Nguồn bụi (giao thông ≈¼, xe máy, ≈⅔ từ ngoài vào), khẩu trang, app AQI, HEPA |
 | 4 | 54 s | Chạy bộ, trong nhà, đóng cửa, người nhạy cảm, hít vào, giải phẫu hạt, "hàng hoá" |
 | 5 | 55,3 s | Hơi thở, lít khí, mũi, đường thở, kích thước, thang cuốn chất nhầy, cây phế quản |
 | 6 | 64,3 s | Phế nang, hàng trăm triệu, 70 m², thành <1 µm, đại thực bào, stress oxy hoá, ổ viêm |
@@ -154,6 +155,18 @@ Lệnh chạy nền:
 - Đã đối chiếu số liệu toàn kịch bản và sửa lời đọc (narr/part*.txt).
 - Đã dựng đủ 8 phần, có nhạc riêng từng phần, mix và render 1080p. Phần 1 và 2 đã render lại theo số liệu đã sửa.
 - Đã gộp 8 phần thành `pm25-bui-min.mp4` và push lên nhánh `claude/pm25-video` của repo này.
+- **Bản 2 (theo góp ý người dùng):**
+  - **Câu "Ngân hàng Thế giới" ở phần 3:** sửa từ "…từ bên ngoài: theo Ngân hàng Thế giới, khoảng hai phần ba…" thành "…từ bên ngoài. Một báo cáo của Ngân hàng Thế giới ước tính khoảng hai phần ba…". Chip trên hình đổi thành "báo cáo của Ngân hàng Thế giới".
+    - Giọng đọc dài thêm 1,49 s, nên cuối `p03/scenes.js` có đoạn co giãn thời gian `W/Wi`, không phải sửa tay từng mốc.
+    - Phần 3 giờ dài 66 s. Các bản cũ giữ lại dưới tên `*_v1.*`.
+  - **Nhạc bớt lặp:** viết lại `musiclib.py`. Bản cũ là `musiclib_v1.py`.
+    - Mỗi ô nhịp đổi kiểu rải hợp âm (`ARP`).
+    - Giai điệu sinh từ `motif()`: nốt hợp âm ở phách mạnh, đi liền bậc, nhịp lấy ngẫu nhiên từ `RHY`.
+    - Nhạc cụ giai điệu thay phiên (marimba / pizz / glock).
+    - Kick và hi-hat đổi kiểu, có fill trống cuối mỗi câu 4 ô nhịp.
+    - Bass nảy hai nốt mỗi ô nhịp.
+    - Phần 1 (`pm25-test/compose.py`) chuyển sang dùng musiclib. Phần 2 thêm biến tấu tại chỗ.
+    - Video các phần 1, 2, 4–8 chỉ thay âm thanh (ghép lại `production.wav` vào video cũ). Phần 3 render lại toàn bộ.
 
 ## 7. Số liệu đã chốt (và nguồn)
 
@@ -201,7 +214,7 @@ Lệnh chạy nền:
 Lỗi khác:
 - **Phần 7, cảnh động mạch cổ:** đầu bệnh nhân bị zoom cắt mất tóc, hình còn thô.
 - **Phần 6:** đại thực bào là blob tím; gương mặt dùng `person()` nên có vệt bóng hình bán nguyệt. Chấp nhận được nhưng có thể đẹp hơn.
-- **Nhạc:** chưa được người dùng duyệt. Phiên trước không nghe được âm thanh, chỉ đo được âm lượng.
+- **Nhạc:** người dùng chê lặp nhiều nên đã biến tấu lại ở bản 2, nhưng bản mới chưa được người dùng duyệt. Claude không nghe được âm thanh. Nếu vẫn bị chê lặp, cân nhắc thêm hoà âm và chuỗi hợp âm khác nhau cho từng phần (hiện nhiều phần vẫn dùng C–G–Am–F).
 - **Video gộp:** đã nén 1450 kbps nên chất lượng thấp hơn từng phần. Bản HQ 115 MB nằm ngoài repo.
 - **Phần 1** vẫn là project gốc (episode.js tự chứa helper), không dùng `parts/lib`. Sửa phần 1 thì sửa `pm25-test/episode.js`.
 

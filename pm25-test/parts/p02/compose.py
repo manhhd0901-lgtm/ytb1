@@ -131,7 +131,7 @@ for b, ch in enumerate(['Am','F','Dm']):
     put(pad(CH[ch][0], BAR, att=0.6 if b == 0 else 0.3, dark=True), t0, 0.4, 0, 0.5)
     put(bass(CH[ch][1], BAR*0.95), t0, 0.22, 0, 0.05)
     v = CH[ch][0]
-    for i in range(8): put(pulse(v[i % 2 * 2] + 24, 0.24, 900 + 300*b), t0 + i*E8, 0.06 + 0.02*b, (-0.4, 0.4)[i % 2], 0.25)
+    for i in range(8): put(pulse(v[[[0,2,0,2,0,2,0,3],[0,0,2,0,3,0,2,1],[0,2,1,2,0,3,1,2]][b][i]] + 24, 0.24, 900 + 300*b), t0 + i*E8, 0.06 + 0.02*b, (-0.4, 0.4)[i % 2], 0.25)
     if b >= 1:
         for beat in range(4): put(kick(), t0 + beat*BEAT, 0.35 + 0.1*b, 0, 0)
 put(pad(CH['E'][0], 1.6, att=0.2, dark=True), 3.3, 0.38, 0, 0.4); put(bass(40, 1.6), 3.3, 0.28)
@@ -152,15 +152,19 @@ for b in range(4):
     ch = progB[b % 4]; t0 = 8.0 + b*BAR
     put(pad(CH[ch][0], BAR, att=0.25), t0, 0.3, 0, 0.45)
     root = CH[ch][1]
-    for i, off in enumerate([0, 0, 7, 0, 12, 7, 0, 7]):
-        put(pizz(root + 12 + off if off != 12 else root + 24), t0 + i*E8, 0.24 if i % 2 == 0 else 0.16, -0.1, 0.12)
-    for beat in range(4):
-        tb = t0 + beat*BEAT
-        if beat in (0, 2): put(kick(), tb, 0.75, 0, 0.0)
-        if beat in (1, 3): put(clap(), tb, 0.4, 0.05, 0.3)
-    for i in range(16): put(hat(), t0 + i*S16, 0.07 if i % 2 else 0.11, 0.35, 0.05)
+    BL = [[0,0,7,0,12,7,0,7],[0,7,0,10,12,0,7,5],[0,0,12,0,7,0,12,7],[0,12,7,12,0,7,3,5]][b]
+    for i, off in enumerate(BL):
+        put(pizz(root + 12 + off), t0 + i*E8, 0.24 if i % 2 == 0 else 0.16, -0.1, 0.12)
+    for kb in [[0,2],[0,2,2.5],[0,1.5,2],[0,2,3.5]][b]: put(kick(), t0 + kb*BEAT, 0.75, 0, 0.0)
+    for beat in (1, 3): put(clap(), t0 + beat*BEAT, 0.4, 0.05, 0.3)
+    hpat = [1]*16 if b % 2 == 0 else [1,0,1,1,1,0,1,0,1,0,1,1,1,0,1,1]
+    for i in range(16):
+        if hpat[i]: put(hat(), t0 + i*S16, 0.07 if i % 2 else 0.11, 0.35, 0.05)
+    if b == 3:
+        for i in range(4): put(snare(0.14), t0 + 3*BEAT + i*S16, 0.08 + 0.05*i, 0, 0.2)
     notes = arp_notes(ch)
-    for i, k in enumerate([0,2,1,3,0,2,1,3]): put(marimba(notes[k], 0.6, 0.6), t0 + i*E8, 0.1, -0.4, 0.3)
+    pat = [[0,2,1,3,0,2,1,3],[3,2,1,0,1,2,3,2],[0,1,3,2,0,3,2,1],[1,3,2,3,0,3,2,1]][b]
+    for i, k in enumerate(pat): put(marimba(notes[k] + (12 if b == 2 and i % 4 == 3 else 0), 0.6, 0.6), t0 + i*E8, 0.1, -0.4, 0.3)
 put(pad(CH['G'][0], 0.8, att=0.2), 15.8, 0.25, 0, 0.5)
 OFF = 0.0
 for j, (tp, m) in enumerate([(9.8,79),(10.8,83),(12.0,84),(12.6,86),(13.8,88),(15.0,91)]):
@@ -178,8 +182,9 @@ for b, ch in enumerate(['C','F','G']):
     put(pad(CH[ch][0], BAR, att=0.4), t0, 0.32, 0, 0.5)
     put(bass(CH[ch][1], BAR*0.9), t0, 0.18, 0, 0.05)
     notes = arp_notes(ch)
-    for i, k in enumerate([0,1,2,3,2,1,2,3]): put(marimba(notes[k], 0.8, 0.9), t0 + i*E8, 0.17, -0.35 + 0.1*k, 0.35)
-    for i in range(16): put(shaker(), t0 + i*S16, 0.04 + 0.02*(i % 2 == 0), 0.4, 0.1)
+    for i, k in enumerate([[0,1,2,3,2,1,2,3],[0,2,1,3,2,1,3,2],[3,2,1,0,1,2,3,2]][b]): put(marimba(notes[k], 0.8, 0.9), t0 + i*E8, 0.17, -0.35 + 0.1*k, 0.35)
+    for i in range(16):
+        if b != 1 or i % 4 != 3: put(shaker(), t0 + i*S16, 0.04 + 0.02*(i % 2 == 0), 0.4, 0.1)
 for k, m in enumerate([72, 76, 79, 84, 88, 91]): put(glock(m, 1.2), 22.7 + k*0.28, 0.1, -0.5 + k*0.2, 0.6)   # bọt khí bay lên
 put(pad(CH['C'][0], 1.2, att=0.2), 25.0, 0.2, 0, 0.6)
 # E: 26.2–35.3, đêm lạnh

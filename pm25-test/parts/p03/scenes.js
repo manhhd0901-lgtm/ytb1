@@ -97,7 +97,7 @@ function outside(t,s){
   let p=out(S(17.2,18.4,t))
   if(p>0){save(1560,330);fade(p);dot(0,0,170,'#ffffffdd');wedge(0,0,160,-pi/2,2/3*p,'#5a4a9a');wedge(0,0,160,-pi/2+tau*2/3,1/3*p,K.magenta);dot(0,0,70,'#ffffff');text('⅔',0,26,72,'#5a4a9a','center',900,VN);end()}
   chip(1560,560,'≈ ⅔ từ bên ngoài Hà Nội',ramp(t,17.5,17.9,20.7,21.0),'#5a4a9a',K.white,38)
-  chip(1560,650,'theo Ngân hàng Thế giới',ramp(t,16.3,16.7,20.7,21.0),K.white,K.navy,30)
+  chip(1560,650,'báo cáo của Ngân hàng Thế giới',ramp(t,16.3,16.7,20.7,21.0),K.white,K.navy,30)
   title('BAY TỚI TỪ BÊN NGOÀI',960,180,72,K.white,ramp(t,14.5,14.9,16.6,17.0))
   chip(960,820,'tỉnh lân cận và xa hơn nữa',ramp(t,19.2,19.6,20.7,21.0),K.yellow,K.navy,40)
 }
@@ -268,3 +268,14 @@ function hepa(t,s){
 applyTrans({3.6:{type:'iris',d:.8,x:960,y:560,col:K.yellow},9.5:{type:'zoom',d:.75,x:960,y:540},14.2:{type:'whip',d:.6},21.0:{type:'stripes',d:.75},
   26.07:{type:'whip',d:.6},29.1:{type:'zoom',d:.75,x:960,y:500},32.75:{type:'iris',d:.8,x:960,y:540,col:K.mint},34.48:{type:'stripes',d:.75},
   48.09:{type:'zoom',d:.7,x:620,y:600},52.35:{type:'whip',d:.6},57.0:{type:'iris',d:.8,x:1500,y:600,col:K.mint}})
+// ---- Bản 2: câu "Ngân hàng Thế giới" đọc lại dài hơn 1,49 s → co giãn thời gian (W: giờ mới → giờ cũ) ----
+;(function(){
+  const A=14.23,B0=21.02,B1=22.51,D=B1-B0
+  const W=t=>t<A?t:t<B1?A+(t-A)*(B0-A)/(B1-A):t-D
+  const Wi=t=>t<A?t:t<B0?A+(t-A)*(B1-A)/(B0-A):t+D
+  const f=films.custom
+  f.duration=+(f.duration+D).toFixed(2)
+  f.shots=f.shots.map(([t0,l,fn])=>[+Wi(t0).toFixed(3),l,(t,s,u)=>fn(W(t),s,u)])
+  if(f.blur)f.blur=f.blur.map(([a,b])=>[Wi(a),Wi(b)])
+  if(f.cues)f.cues=f.cues.map(([a,k])=>[Wi(a),k])
+})()

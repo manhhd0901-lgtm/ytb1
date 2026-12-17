@@ -111,56 +111,101 @@ def arp_notes(name, octave_up=24):
     v = CH[name][0]; return [v[0]+octave_up, v[1]+octave_up, v[2]+12, v[3]+12]
 
 
-# ---------- các kiểu đoạn nhạc (t0 = giây bắt đầu, n = số ô nhịp 2,4 s) ----------
+# ---------- biến tấu: mỗi ô nhịp một kiểu khác nhau để nhạc không lặp ----------
+SCALE = [0, 2, 4, 5, 7, 9, 11]                    # Đô trưởng / La thứ
+def snap(m):
+    o, pc = divmod(m, 12)
+    return o*12 + min(SCALE, key=lambda x: abs(x - pc))
+RHY = [[0,2,3,4,6], [0,1,2,4,5,6], [0,3,4,6,7], [0,2,4,5,6], [1,2,3,5,6], [0,2,3,5,7], [0,1,3,4,6,7], [0,4,6]]
+ARP = [[0,1,2,3,2,1,2,3],[0,2,1,3,2,1,3,2],[3,2,1,0,1,2,3,2],[0,1,3,2,0,3,2,1],[0,2,3,2,1,2,0,3],[1,3,2,3,0,3,2,1]]
+def motif(ch, rs, lo=69, hi=88):
+    """giai điệu 1 ô nhịp: nốt hợp âm ở phách mạnh, nốt lướt ở phách yếu, đi theo bước liền bậc"""
+    tones = sorted({(n % 12) for n in CH[ch][0]})
+    pool = [m for m in range(lo, hi+1) if m % 12 in tones]
+    cur = int(rs.choice(pool)); out = []
+    for i, pos in enumerate(RHY[rs.integers(len(RHY))]):
+        if i:
+            step = int(rs.choice([-4,-3,-2,-1,1,2,3,4,5,7]))
+            cur = max(lo, min(hi, cur + step))
+            cur = snap(cur) if pos % 2 else min(pool, key=lambda x: abs(x - cur))
+        out.append((pos, cur))
+    return out
+def lead(t0, notes, ins, g, pan, rev=0.4):
+    for pos, m in notes:
+        if ins == 'marimba': put(marimba(m, 0.7, 1.0), t0 + pos*E8, 0.16*g, pan, rev)
+        elif ins == 'glock': put(glock(m + 12, 1.2), t0 + pos*E8, 0.07*g, pan, rev + 0.2)
+        else: put(pizz(m, 0.4), t0 + pos*E8, 0.2*g, pan, rev*0.6)
+
+# ---------- các kiểu đoạn nhạc (t0 = giây bắt đầu) ----------
 def curious(t0, prog, g=1.0, shaker_on=False):
+    rs = np.random.default_rng(int(t0*97) + 11)
     for b, ch in enumerate(prog):
         tb = t0 + b*BAR
         put(pad(CH[ch][0], BAR, att=0.4), tb, 0.45*g, 0, 0.5)
-        notes = arp_notes(ch)
-        for i, k in enumerate([0,1,2,3,2,1,2,3]): put(marimba(notes[k], 0.8, 0.8), tb + i*E8, 0.18*g, -0.35 + 0.1*k, 0.35)
-        put(bass(CH[ch][1], BAR*0.9), tb, 0.18*g, 0, 0.05)
+        notes = arp_notes(ch, 24 if b % 3 else 12)
+        pat = ARP[rs.integers(len(ARP))]
+        skip = rs.integers(8) if b % 2 else -1             # thỉnh thoảng bỏ 1 nốt cho thở
+        for i, k in enumerate(pat):
+            if i != skip: put(marimba(notes[k], 0.8, 0.8), tb + i*E8, 0.16*g, -0.35 + 0.1*k, 0.35)
+        if b % 2 == 1 or rs.random() < 0.3: lead(tb, motif(ch, rs, 76, 93), ['glock','pizz'][b % 2], g, 0.35)
+        put(bass(CH[ch][1], BAR*0.45), tb, 0.18*g, 0, 0.05)
+        put(bass(CH[ch][1] + (7 if b % 2 else 12), BAR*0.4), tb + BAR*0.5 + (E8 if rs.random() < .4 else 0), 0.14*g, 0, 0.05)
         if shaker_on:
-            for i in range(16): put(shaker(), tb + i*S16, (0.04 + 0.02*(i % 2 == 0))*g, 0.4, 0.1)
+            acc = [0, 3, 6] if b % 2 else [0, 2, 4, 6]
+            for i in range(16): put(shaker(), tb + i*S16, (0.035 + 0.025*((i//2) in acc and i % 2 == 0))*g, 0.4, 0.1)
 def groove(t0, prog, g=1.0, melody=True):
-    mel = {'C':[(0,76,1),(2,79,1),(3,81,1),(4,79,2),(6,76,2)],'Am':[(0,72,1),(1,76,1),(2,74,2),(4,72,1),(6,69,2)],
-           'F':[(0,69,1),(2,72,1),(3,77,1),(4,76,2),(6,72,2)],'G':[(0,74,1),(2,71,1),(3,74,1),(4,79,3)],
-           'Dm':[(0,74,1),(2,77,1),(3,81,1),(4,77,2),(6,74,2)],'Em':[(0,71,1),(2,74,1),(4,76,2),(6,79,2)],'E':[(0,68,1),(2,71,1),(4,76,3)]}
+    rs = np.random.default_rng(int(t0*131) + 5)
+    ins_cycle = ['marimba', 'pizz', 'marimba', 'glock']
     for b, ch in enumerate(prog):
         tb = t0 + b*BAR
+        last = b == len(prog) - 1
         put(pad(CH[ch][0], BAR, att=0.3), tb, 0.3*g, 0, 0.45)
         root = CH[ch][1]
-        for i, off in enumerate([0, 0, 7, 0, 12, 7, 0, 7]):
-            put(pizz(root + 12 + off if off != 12 else root + 24), tb + i*E8, (0.24 if i % 2 == 0 else 0.16)*g, -0.1, 0.12)
-        for beat in range(4):
-            bt = tb + beat*BEAT
-            if beat in (0, 2): put(kick(), bt, 0.75*g, 0, 0.0)
-            if beat == 1 and b % 2 == 1: put(kick(), bt + E8, 0.3*g, 0, 0.0)
-            if beat in (1, 3): put(clap(), bt, 0.42*g, 0.05, 0.3)
-        for i in range(16): put(hat(), tb + i*S16, (0.07 if i % 2 else 0.11)*g, 0.35, 0.05)
-        if melody and (b % 2 == 1):
-            for pos, m, ln in mel.get(ch, []): put(marimba(m, 0.5 + 0.25*ln, 1.0), tb + pos*E8, 0.17*g, 0.25, 0.4)
+        bl = [[0,0,7,0,12,7,0,7],[0,7,0,10,12,0,7,5],[0,0,12,0,7,0,12,7],[0,12,7,12,0,7,3,5]][(b + rs.integers(2)) % 4]
+        for i, off in enumerate(bl):
+            if rs.random() < 0.1 and i % 2: continue
+            put(pizz(root + 12 + off), tb + i*E8, (0.22 if i % 2 == 0 else 0.15)*g, -0.1, 0.12)
+        kpat = [[0, 2], [0, 2, 2.5], [0, 1.5, 2], [0, 2, 3.5]][rs.integers(4)]
+        for kb in kpat: put(kick(), tb + kb*BEAT, 0.72*g, 0, 0.0)
+        for beat in (1, 3): put(clap(), tb + beat*BEAT, 0.4*g, 0.05, 0.3)
+        if (b % 4 == 3) or last:                          # fill trống cuối mỗi câu 4 ô nhịp
+            for i in range(4): put(snare(0.14), tb + 3*BEAT + i*S16, (0.08 + 0.05*i)*g, 0, 0.2)
+        hp_ = [1,0,1,1,1,0,1,0,1,0,1,1,1,0,1,1] if b % 2 else [1]*16
+        for i in range(16):
+            if hp_[i]: put(hat(), tb + i*S16, (0.07 if i % 2 else 0.11)*g, 0.35, 0.05)
+        if b % 4 == 0 and b: put(hat(open_=True), tb - E8, 0.06*g, 0.4, 0.2)
+        if melody:
+            lead(tb, motif(ch, rs), ins_cycle[(b + int(t0)) % 4], g, 0.25)
         else:
             notes = arp_notes(ch)
-            for i, k in enumerate([0,2,1,3,0,2,1,3]): put(marimba(notes[k], 0.6, 0.6), tb + i*E8, 0.1*g, -0.4, 0.3)
+            for i, k in enumerate(ARP[rs.integers(len(ARP))]): put(marimba(notes[k], 0.6, 0.6), tb + i*E8, 0.1*g, -0.4, 0.3)
 def tense(t0, prog, g=1.0, drums=True):
+    rs = np.random.default_rng(int(t0*53) + 3)
     for b, ch in enumerate(prog):
         tb = t0 + b*BAR
         put(pad(CH[ch][0], BAR, att=0.3, dark=True), tb, 0.38*g, 0, 0.45)
         put(bass(CH[ch][1], BAR*0.95), tb, 0.26*g, 0, 0.05)
         v = CH[ch][0]
-        for i in range(8): put(pulse(v[i % 2 * 2] + 24 + (12 if i % 4 == 3 else 0), 0.24, 1000 + 300*b), tb + i*E8, (0.07 + 0.01*b)*g, (-0.4, 0.4)[i % 2], 0.25)
+        pat = [[0,2,0,2,0,2,0,3],[0,0,2,0,3,0,2,1],[0,2,1,2,0,3,1,2]][rs.integers(3)]
+        for i in range(8): put(pulse(v[pat[i]] + 24 + (12 if i == 7 - b % 3 else 0), 0.24, 1000 + 300*b), tb + i*E8, (0.07 + 0.01*b)*g, (-0.4, 0.4)[i % 2], 0.25)
+        if b % 2: put(glock(int(rs.choice([v[1], v[2], v[3]])) + 24, 1.4), tb + BEAT*rs.integers(1, 4), 0.05*g, rs.uniform(-.6, .6), 0.8)
         if drums:
             for beat in range(4):
                 put(kick(), tb + beat*BEAT, 0.4*g, 0, 0)
                 if beat in (1, 3): put(snare(), tb + beat*BEAT, 0.2*g, 0, 0.3)
+            if b % 2: put(kick(), tb + 3.5*BEAT, 0.25*g, 0, 0)
 def dark(t0, prog, g=1.0):
+    rs = np.random.default_rng(int(t0*71) + 9)
     for b, ch in enumerate(prog):
         tb = t0 + b*BAR
         put(pad(CH[ch][0], BAR, att=0.4, dark=True, cut=1300), tb, 0.42*g, 0, 0.55)
         put(bass(CH[ch][1] - 12 if CH[ch][1] > 36 else CH[ch][1], BAR*0.95), tb, 0.32*g, 0, 0.05)
         put(kick(0.7, 38), tb, 0.48*g, 0, 0)
+        if b % 2: put(kick(0.5, 40), tb + 2.5*BEAT, 0.3*g, 0, 0)
         put(snare(0.4), tb + 2*BEAT, 0.22*g, 0, 0.55)
-        for i in range(4): put(hat(open_=True), tb + i*BEAT + E8, 0.045*g, 0.4, 0.2)
+        for i in range(4):
+            if rs.random() < 0.8: put(hat(open_=True), tb + i*BEAT + E8, 0.045*g, 0.4, 0.2)
+        if b % 2 == 1: put(pizz(CH[ch][0][2] + 12, 0.6), tb + BEAT*rs.integers(1, 4), 0.12*g, -0.3, 0.6)
 def ambient(t0, prog, g=1.0, bar=BAR*1.5, bells=True, seed=3):
     rs = np.random.default_rng(seed)
     for b, ch in enumerate(prog):
@@ -170,12 +215,13 @@ def ambient(t0, prog, g=1.0, bar=BAR*1.5, bells=True, seed=3):
         if bells:
             for k in range(2): put(glock(int(rs.choice([76,79,83,84,88])), 2.0), tb + k*bar/2 + rs.random()*0.3, 0.06*g, rs.uniform(-.7,.7), 0.85)
 def soft(t0, prog, g=1.0):
-    lull = {'F':[(0,69),(2,72),(4,76),(6,74)], 'G':[(0,71),(2,74),(4,79),(6,74)], 'Am':[(0,72),(2,76),(4,81)], 'C':[(0,72),(2,76),(4,79),(6,84)], 'Em':[(0,71),(2,74),(4,79)], 'Dm':[(0,69),(2,74),(4,77)]}
+    rs = np.random.default_rng(int(t0*61) + 2)
     for b, ch in enumerate(prog):
         tb = t0 + b*BAR
         put(pad(CH[ch][0], BAR, att=0.6, cut=1500, rel=2.0), tb, 0.36*g, 0, 0.6)
         put(bass(CH[ch][1], BAR*0.9), tb, 0.17*g, 0, 0.05)
-        for pos, m in lull.get(ch, []): put(marimba(m, 1.0, 0.7), tb + pos*E8, 0.14*g, 0.2, 0.55)
+        notes = motif(ch, rs, 67, 84)
+        lead(tb, notes[:4] if b % 2 else notes, 'marimba' if b % 3 != 2 else 'glock', g*0.85, 0.2, 0.55)
 def ping(tp, notes=(84, 88, 91), g=0.15):
     for j, m in enumerate(notes): put(glock(m), tp + j*0.07, g, 0.3 - 0.3*j, 0.6)
 def hit(tp, g=0.32):
