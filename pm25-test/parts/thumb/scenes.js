@@ -15,10 +15,10 @@ function thumb(t){
   for(let i=0;i<14;i++){let R=rr(i+40);mote(420+R()*640,330+R()*560,10+R()*16,i,'#2a1a6a')}
   // chữ
   save(0,0);c.shadowColor='#000000aa';c.shadowBlur=30
-  text('PM2.5',90,230,190,K.yellow,'left',900,VN)
-  text('VÀO TẬN MÁU',95,370,112,'#ffffff','left',900,VN)
+  text('BỤI MỊN',90,235,170,K.yellow,'left',900,VN)
+  text('ĐI ĐÂU?',95,420,150,'#ffffff','left',900,VN)
   end()
-  rect(100,400,720,16,K.red,8)
+  rect(100,452,610,16,K.red,8)
   // chip AQI
   save(300,950,-.06);rect(-190,-70,380,140,'#8a1f6a',70);glow(0,0,260,'#ff2bd0',.4);text('AQI 269',0,30,84,'#fff','center',900,VN);end()
 }
