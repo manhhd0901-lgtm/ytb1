@@ -241,3 +241,13 @@ Lỗi khác:
 3. Sửa theo góp ý nhạc và hình. Render lại phần đã sửa, rồi gộp lại theo đúng lệnh ở mục 5.
 4. Nếu cần bản chất lượng cao trên GitHub: dùng Git LFS, hoặc tách file < 100 MB, hoặc đưa lên GitHub Release.
 5. Merge nhánh `claude/pm25-video` vào `main` khi người dùng đồng ý.
+
+## 11. Đăng YouTube (đã chuẩn bị)
+
+- **Thumbnail:** `pm25-thumbnail.jpg` (1280×720, ~200 KB), mã vẽ ở `pm25-test/parts/thumb/scenes.js`.
+  - Nội dung: chữ "BỤI MỊN ĐI ĐÂU?"; nhân vật sốc có giọt mồ hôi và viền sáng cyan; phổi đỏ chứa bụi, có mũi tên vàng chỉ vào; hạt bụi khổng lồ hào quang đỏ lao vào mũi; nhãn đỏ "70.000 ca tử vong/năm ở Việt Nam · WHO".
+  - Người dùng muốn thumbnail "gây muốn nhấn vào", nhưng vẫn phải đúng sự thật.
+  - Render: `cd parts/thumb && cat ../lib/style.js ../lib/props.js scenes.js > episode.js && node render.cjs frames custom 1.0`, ảnh ra ở `out/custom-00030.jpg`. Thư mục thumb cần copy studio và symlink node_modules như các phần.
+- **Tiêu đề đề xuất:** "Bụi mịn đi đâu khi bạn hít vào? Từ mũi đến tận máu". Phương án khác: "Hạt bụi PM2.5 đi vào cơ thể bạn như thế nào? Từ mũi đến tận máu".
+- **Mô tả:** tóm tắt hành trình hạt bụi và cách tự bảo vệ. Nguồn: WHO, World Bank 2021, IARC 2013, Miller et al. (ACS Nano 2017), Chỉ thị 19/CT-UBND. Hashtag: #PM25 #bụimịn #HàNội #ônhiễmkhôngkhí #AQI.
+- **Google Drive:** connector chỉ tải lên được file khoảng 7 MB, nên video 115 MB không lên được. Người dùng tự tải lên Drive.
